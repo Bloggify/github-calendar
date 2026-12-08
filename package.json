@@ -7,9 +7,9 @@
     "example": "example"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "release": "dist-it lib/index.js github-calendar.min.js",
-    "build": "dist-it lib/index.js github-calendar.min.js --no-uglify --no-commit"
+    "test": "node --test test/*.test.js",
+    "build": "esbuild lib/index.js --bundle --minify --target=es2017 --format=iife --global-name=GitHubCalendar --footer:js=\"typeof module==='object'&&module.exports&&(module.exports=GitHubCalendar);\" --outfile=dist/github-calendar.min.js",
+    "prepublishOnly": "npm run build && npm test"
   },
   "repository": {
     "type": "git",
@@ -36,9 +36,12 @@
   },
   "homepage": "https://github.com/Bloggify/github-calendar#readme",
   "dependencies": {
-    "add-subtract-date": "^1.0.15",
     "elly": "^1.1.11",
     "formatoid": "^1.2.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "jsdom": "^26.0.0"
   },
   "blah": {
     "example": [
@@ -69,12 +72,18 @@
             "    // or enable responsive functionality:",
             "    GitHubCalendar(\".calendar\", \"your-username\", { responsive: true });",
             "",
+            "    // Display a specific year or use custom colors",
+            "    GitHubCalendar(\".calendar\", \"your-username\", {",
+            "       year: 2023,",
+            "       colors: [\"#ebedf0\", \"#ffee4a\", \"#ffc501\", \"#fe9600\", \"#03001c\"]",
+            "    });",
+            "",
             "    // Use a proxy",
             "    GitHubCalendar(\".calendar\", \"your-username\", {",
             "       proxy (username) {",
-            "         return fetch(`https://your-proxy.com/github?user=${username}`)",
+            "         return fetch(`https://your-proxy.com/github?user=${username}`).then(r => r.text())",
             "       }",
-            "    }).then(r => r.text())",
+            "    })",
             "</script>"
           ]
         }

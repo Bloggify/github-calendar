@@ -27,28 +27,51 @@
 }
 
 table.ContributionCalendar-grid {
-    margin-bottom: 0pt;
+    margin: 0 auto;
+    border-spacing: 3px;
+    border-collapse: separate;
 }
 
 table.ContributionCalendar-grid td {
-    padding: 4pt;
+    padding: 0;
+    border: 0;
+}
+
+td.ContributionCalendar-day {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
 }
 
 table.ContributionCalendar-grid td span.sr-only {
     display: none;
 }
 
+/* The month and day labels use the page text color and font weight by default.
+   They can be customized with the --color-calendar-label and
+   --calendar-label-font-weight variables. */
 td.ContributionCalendar-label span[aria-hidden='true'] {
     font-size: 8pt;
     left: -1pt;
+    color: var(--color-calendar-label);
+    font-weight: var(--calendar-label-font-weight);
 }
 
 tool-tip {
     display: none;
 }
 
-.calendar .width-full > .float-left {
-    display: none;
+/* The summary text (see the summary_text option) */
+.width-full > .float-left {
+    float: left;
+    padding: 0 0 10px 14px;
+    font-size: 9pt;
+}
+
+.width-full::after {
+    content: "";
+    display: block;
+    clear: both;
 }
 
 .calendar {

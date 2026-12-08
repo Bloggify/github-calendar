@@ -107,12 +107,18 @@ yarn add github-calendar
     // or enable responsive functionality:
     GitHubCalendar(".calendar", "your-username", { responsive: true });
 
+    // Display a specific year or use custom colors
+    GitHubCalendar(".calendar", "your-username", {
+       year: 2023,
+       colors: ["#ebedf0", "#ffee4a", "#ffc501", "#fe9600", "#03001c"]
+    });
+
     // Use a proxy
     GitHubCalendar(".calendar", "your-username", {
        proxy (username) {
-         return fetch(`https://your-proxy.com/github?user=${username}`)
+         return fetch(`https://your-proxy.com/github?user=${username}`).then(r => r.text())
        }
-    }).then(r => r.text())
+    })
 </script>
 ```
 
@@ -152,17 +158,23 @@ Brings the contributions calendar from GitHub (provided username) into your page
 - **String|HTMLElement** `container`: The calendar container (query selector or the element itself).
 - **String** `username`: The GitHub username.
 - **Object** `options`: An object containing the following fields:
-   - `summary_text` (String): The text that appears under the calendar (defaults to: `"Summary of
-     pull requests, issues opened, and commits made by <username>"`).
-   - `proxy` (Function): A function that receives as argument the username (string) and should return a promise resolving the HTML content of the contributions page.
+   - `summary_text` (String): The text (HTML) that appears under the calendar (defaults to: `"Summary of
+     pull requests, issues opened, and commits made by <username>"`). Set it to an empty string to hide it.
+   - `proxy` (Function): A function that receives as arguments the username (string) and the date range (`{ from, to }`, only when `year` is set) and should return a promise resolving the HTML content of the contributions page.
      The default is using @Bloggify's APIs.
    - `global_stats` (Boolean): If `false`, the global stats (total, longest and current streaks) will not be calculated and displayed. By default this is enabled.
-   - `responsive` (Boolean): If `true`, the graph is changed to scale with the container. Custom CSS should be applied to the element to scale it appropriately. By default this is disabled.
+     Since GitHub only provides the data for the last year, the streaks cannot be longer than the calendar.
+   - `responsive` (Boolean): If `true`, the graph is scaled to fill the width of the container. By default this is disabled.
    - `tooltips` (Boolean): If `true`, tooltips will be shown when hovered over calendar days. By default this is disabled.
-   - `cache` (Number) The cache time in seconds.
+   - `cache` (Number) The cache time in seconds (default: one day). Set it to `0` to disable the cache.
+   - `colors` (Array): Custom colors for the contribution levels, from no contributions to the most contributions
+     (e.g. `["#ebedf0", "#ffee4a", "#ffc501", "#fe9600", "#03001c"]`). They are set as CSS variables on the container,
+     so they require the bundled CSS (or CSS using the same `--color-calendar-graph-day-*` variables).
+   - `year` (Number): If provided, the calendar of this year is displayed instead of the last year.
+     The year is passed to the `proxy` function (as the second argument) and the proxy has to support it.
 
 #### Return
-- **Promise** A promise returned by the `fetch()` call.
+- **Promise** A promise resolved when the calendar is rendered (errors are logged in the console).
 
 
 
@@ -208,6 +220,7 @@ If you are using this library in one of your projects, add it in this list. :spa
  - `github-calendar-web-component`
  - `github-contributions-react`
  - `react-ts-github-calendar`
+ - [Tabliss](https://github.com/joelshepherd/tabliss) (the GitHub widget)
 
 
 
